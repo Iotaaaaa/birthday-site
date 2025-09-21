@@ -1,0 +1,503 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Happy 20th Birthday, Babyyy!</title>
+
+<!-- Optional pretty font -->
+<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@300;400;700&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --bg-pink:#ffd6e8;
+    --card-pink:#fff0f6;
+    --accent:#ff6b9a;
+    --soft:#ffdbe6;
+    --text:#4a2a3a;
+    --cake:#ffd3b6;
+    --icing:#fff;
+    --candle:#ffe082;
+    --shadow: 0 6px 18px rgba(72,20,58,0.18);
+  }
+
+  /* Page & background pattern using embedded SVG data URIs (strawberries & rabbits) */
+  body{
+    margin:0;
+    min-height:100vh;
+    font-family: "Comfortaa", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    background: radial-gradient(1200px 600px at 10% 10%, rgba(255,255,255,0.14), transparent),
+                radial-gradient(1000px 500px at 90% 90%, rgba(255,255,255,0.12), transparent),
+                var(--bg-pink);
+    background-attachment: fixed;
+    overflow-x:hidden;
+    color:var(--text);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:48px 20px;
+  }
+
+  /* tiled pattern (strawberries + rabbits) */
+  .pattern {
+    position:fixed;
+    inset:0;
+    z-index:0;
+    pointer-events:none;
+    background-image:
+      url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120"><g fill="none"><rect width="120" height="120" fill="none"/></g><g transform="translate(8,12)"><path d="M34 0c-4 5-6 9-6 15 0 8 12 18 12 18s12-10 12-18c0-6-2-10-6-15-3-4-18-4-18 0z" fill="%23ff6584"/><path d="M28 8c2-2 10-2 12 0" stroke="%23000000" stroke-width="0.6" opacity="0.07" fill="none"/></g><g transform="translate(68,70)"><path d="M20 0c11 0 20 9 20 20 0 8-16 22-20 22s-20-14-20-22c0-11 9-20 20-20z" fill="%23ffffff"/><circle cx="14" cy="6" r="2" fill="%23ffd6e8" /><path d="M8 18c4 4 8 2 12 0" stroke="%23000000" stroke-width="0.5" opacity="0.04"/></g></svg>'),
+      url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120"><g fill="none"><rect width="120" height="120" fill="none"/></g><g transform="translate(10,12)"><path d="M40 8c-3-1-8-1-11 2s-6 8-4 13 8 10 15 10 12-5 13-11-1-11-6-14z" fill="%23ffd6e8"/><ellipse cx="36" cy="32" rx="14" ry="9" fill="%23fff"/></g></svg>');
+    background-repeat: repeat;
+    background-size: 240px 240px;
+    opacity:0.22;
+    mix-blend-mode:soft-light;
+  }
+
+  .wrap{
+    position:relative;
+    z-index:2;
+    max-width:980px;
+    width:100%;
+    display:grid;
+    grid-template-columns: 1fr;
+    gap:28px;
+    align-items:center;
+    justify-items:center;
+  }
+
+  .card {
+    width:100%;
+    max-width:820px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.9), rgba(255,244,250,0.95));
+    border-radius:24px;
+    padding:28px;
+    box-shadow: var(--shadow);
+    border: 1px solid rgba(255,255,255,0.6);
+    display:flex;
+    gap:20px;
+    align-items:center;
+    justify-content:space-between;
+    position:relative;
+    overflow:visible;
+  }
+
+  /* Left decorative strawberries cluster */
+  .card::before{
+    content:'';
+    position:absolute;
+    left:-12px;
+    top:-18px;
+    width:120px;
+    height:120px;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><g fill="%23ff6584"><path d="M36 8c-6 7-8 12-8 20 0 10 14 22 20 25s18-15 18-25c0-9-3-14-9-20-5-5-20-5-21 0z"/></g><g fill="%2300a86b"><path d="M38 6c2-2 8-3 12 0-4 0-8 5-12 0z"/></g></svg>');
+    background-size:contain;
+    background-repeat:no-repeat;
+    transform:rotate(-12deg);
+    opacity:0.95;
+    pointer-events:none;
+  }
+
+  /* Message box (textbox) center */
+  .message {
+    flex:1 1 58%;
+    background: linear-gradient(180deg, var(--card-pink), #fff);
+    border-radius:16px;
+    padding:22px;
+    box-shadow: 0 8px 30px rgba(92,20,60,0.08);
+    border: 1px solid rgba(255,200,220,0.6);
+    font-size:1.07rem;
+    line-height:1.5;
+    color:var(--text);
+    white-space:pre-wrap;
+    max-height:420px;
+    overflow:auto;
+  }
+
+  .message h1{
+    margin:0 0 10px 0;
+    font-size:1.5rem;
+    color:var(--accent);
+    letter-spacing:0.6px;
+    text-shadow: 0 1px 0 rgba(255,255,255,0.6);
+  }
+
+  .message .small{
+    display:block;
+    font-size:0.85rem;
+    color:#8e5269;
+    margin-bottom:12px;
+  }
+
+  /* Cake column */
+  .cake-area{
+    width:320px;
+    min-width:260px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-direction:column;
+    gap:20px;
+  }
+
+  /* Cake styles - layered using pseudo elements and bulbs */
+  .cake{
+    position:relative;
+    width:220px;
+    height:140px;
+    display:flex;
+    align-items:flex-end;
+    justify-content:center;
+  }
+
+  .cake .plate{
+    position:absolute;
+    bottom:-14px;
+    width:300px;
+    height:28px;
+    background: linear-gradient(90deg,#ffe8cd,#ffd7b0);
+    border-radius:20px;
+    box-shadow: 0 8px 18px rgba(0,0,0,0.08);
+    transform:translateY(6px);
+    z-index:1;
+  }
+
+  .cake .layer{
+    width:80%;
+    height:58px;
+    background: linear-gradient(180deg,var(--cake), #f6c89d);
+    border-radius:10px;
+    box-shadow: 0 8px 18px rgba(0,0,0,0.08) inset;
+    position:relative;
+    z-index:2;
+    overflow:visible;
+  }
+
+  .cake .icing{
+    position:absolute;
+    top:-18px;
+    left:10%;
+    right:10%;
+    height:34px;
+    background: linear-gradient(180deg,var(--icing), #fff6f7);
+    border-radius:18px 18px 12px 12px;
+    box-shadow: 0 6px 12px rgba(180,60,100,0.06) inset;
+  }
+
+  /* Candle */
+  .candle {
+    position:relative;
+    width:18px;
+    height:48px;
+    background: linear-gradient(180deg,var(--candle), #ffd26a);
+    border-radius:4px;
+    margin-top:-70px;
+    z-index:5;
+    display:flex;
+    align-items:flex-start;
+    justify-content:center;
+    box-shadow: 0 6px 12px rgba(0,0,0,0.12);
+  }
+
+  .candle::after{
+    content:'';
+    position:absolute;
+    top:-6px;
+    width:22px;
+    height:6px;
+    background: linear-gradient(90deg,#fff2d3,#ffe9c7);
+    border-radius:4px;
+    z-index:4;
+  }
+
+  /* Wick */
+  .wick{
+    position:absolute;
+    top:-6px;
+    width:2px;
+    height:8px;
+    background:#4d2b2b;
+    z-index:6;
+    left:50%;
+    transform:translateX(-50%);
+  }
+
+  /* Flame */
+  .flame{
+    position:absolute;
+    top:-26px;
+    left:50%;
+    transform:translateX(-50%);
+    z-index:7;
+    width:18px;
+    height:26px;
+    pointer-events:none;
+    filter: drop-shadow(0 6px 14px rgba(255,120,140,0.25));
+    animation: flicker 120ms infinite;
+  }
+
+  .flame .outer{
+    position:absolute;
+    inset:0;
+    background: radial-gradient(circle at 35% 25%, #fff0b3 0%, #ffd37a 10%, #ff6b6b 55%, #ff4b6b 70%);
+    border-radius:60% 60% 50% 50% / 70% 70% 40% 40%;
+    transform: rotate(-6deg);
+    opacity:0.95;
+  }
+  .flame .inner{
+    position:absolute;
+    left:50%;
+    top:30%;
+    width:9px;
+    height:14px;
+    background: radial-gradient(circle at 30% 30%, #fff6d6 0%, #ffd36f 30%, #ff5a5a 80%);
+    border-radius:50%;
+    transform:translateX(-50%);
+    opacity:0.98;
+  }
+
+  @keyframes flicker{
+    0%{ transform: translateX(-50%) scale(1) rotate(-4deg); opacity:1; }
+    50%{ transform: translateX(-50%) scale(1.06) rotate(-1deg); opacity:0.92; }
+    100%{ transform: translateX(-50%) scale(0.98) rotate(-7deg); opacity:1; }
+  }
+
+  /* Sparkles container (positioned over cake area) */
+  .sparkles{
+    position:absolute;
+    pointer-events:none;
+    inset:0;
+    z-index:10;
+  }
+
+  /* Button */
+  .btn-blow{
+    background: linear-gradient(180deg,var(--accent), #ff3f7a);
+    color:white;
+    border:0;
+    padding:12px 18px;
+    border-radius:999px;
+    font-weight:700;
+    letter-spacing:0.6px;
+    box-shadow: 0 8px 20px rgba(255,90,140,0.18);
+    cursor:pointer;
+    transition:transform .12s ease, box-shadow .12s;
+  }
+  .btn-blow:active{ transform:translateY(2px) scale(.99); }
+  .btn-blow[disabled]{
+    opacity:0.6;
+    cursor:default;
+  }
+
+  /* small caption */
+  .hint{
+    font-size:0.86rem;
+    color:#9a5370;
+    text-align:center;
+  }
+
+  /* sparkle particle */
+  .spark{
+    position:absolute;
+    width:10px;
+    height:10px;
+    border-radius:50%;
+    pointer-events:none;
+    background: radial-gradient(circle at 35% 35%, #fff, rgba(255,255,255,0.6));
+    box-shadow: 0 0 8px rgba(255,220,230,0.85), 0 0 18px rgba(255,140,180,0.55);
+    transform:translate(-50%,-50%) scale(0.9);
+    opacity:0;
+  }
+
+  /* footer/credits */
+  .credit{
+    margin-top:6px;
+    font-size:0.82rem;
+    color:#7c425b;
+    text-align:center;
+  }
+
+  /* responsive */
+  @media (max-width:820px){
+    .card{flex-direction:column; padding:20px;}
+    .cake-area{width:100%;}
+    .candle{margin-top:-38px}
+    .cake{width:180px;height:120px}
+  }
+</style>
+</head>
+<body>
+  <div class="pattern" aria-hidden="true"></div>
+
+  <div class="wrap" role="main" aria-label="Birthday greeting">
+    <div class="card" role="article" aria-labelledby="title">
+      <div class="message" id="title" aria-live="polite">
+        <h1>Happy 20th Birthday, Babyyy! 🎉</h1>
+        <span class="small">A little something to warm your heart despite the typhoon.</span>
+        Happy 20th Birthday, Babyyy! Despite the ongoing typhoon, I want you to feel warm even for a little, kaya I made this for you! Its not much and all but I want it to be somewhat memorable to you since I couldn’t be there to celebrate your birthday together. Moving on, I wish you the best of things, love. You deserve every single nice thing in this world without a doubt. You have come so far in life fighting those silent battles of yours and with that, I am wholeheartedly proud to say, I am proud of you, My Love. I hope you enjoy your day and I wish you good health and a long long life. Happy Birthday, Love. Make a wish quickly! I loveee youuu sooo muchhhh!!
+      </div>
+
+      <div class="cake-area" aria-hidden="false">
+        <div class="cake" id="cake">
+          <div class="plate" aria-hidden="true"></div>
+
+          <div class="layer" aria-hidden="true">
+            <div class="icing" aria-hidden="true"></div>
+          </div>
+
+          <!-- Candle -->
+          <div class="candle" id="candle" role="img" aria-label="Birthday candle">
+            <div class="wick" aria-hidden="true"></div>
+
+            <!-- Flame element (will be removed when blown) -->
+            <div class="flame" id="flame" aria-hidden="false" title="Lit candle">
+              <div class="outer"></div>
+              <div class="inner"></div>
+            </div>
+          </div>
+
+          <div class="sparkles" id="sparkles" aria-hidden="true"></div>
+        </div>
+
+        <button class="btn-blow" id="blowBtn" aria-pressed="false" aria-label="Blow the candle">
+          Blow the candle!
+        </button>
+
+        <div class="hint">Make a wish here babyyy!</div>
+      </div>
+    </div>
+
+    <div class="credit">Made with lots of love, your arar💗</div>
+  </div>
+
+<script>
+/* Interactivity: Blow the candle -> remove flame + spawn sparkles + gentle sound */
+(function(){
+  const blowBtn = document.getElementById('blowBtn');
+  const flame = document.getElementById('flame');
+  const sparkles = document.getElementById('sparkles');
+  const candle = document.getElementById('candle');
+
+  let blown = false;
+
+  function random(min,max){ return Math.random()*(max-min)+min; }
+
+  function spawnSparkles(x,y){
+    const count = 28;
+    const colors = ['#fff7f9','#fff0f2','#ffd9e6','#ffb7d0','#ffeecf','#fff3ec'];
+    for(let i=0;i<count;i++){
+      const s = document.createElement('span');
+      s.className='spark';
+      const size = Math.round(random(6,14));
+      s.style.width = size + 'px';
+      s.style.height = size + 'px';
+      s.style.left = x + (Math.random()*20-10) + 'px';
+      s.style.top = y + (Math.random()*10-10) + 'px';
+      const c = colors[Math.floor(Math.random()*colors.length)];
+      s.style.background = `radial-gradient(circle at 30% 30%, #fff, ${c})`;
+      sparkles.appendChild(s);
+
+      // animate via keyframes using JS
+      const angle = random(-120, -60) * (Math.PI/180);
+      const dist = random(40,160);
+      const dx = Math.cos(angle) * dist;
+      const dy = Math.sin(angle) * dist * -1; // upward
+
+      s.animate([
+        { transform: 'translate3d(0,0,0) scale(0.8)', opacity:1 },
+        { transform: `translate3d(${dx}px, ${dy}px,0) scale(${random(0.6,1.6)})`, opacity:0 }
+      ], {
+        duration: random(900,1600),
+        easing: 'cubic-bezier(.17,.67,.3,1)',
+        fill: 'forwards'
+      });
+
+      // remove after animation
+      setTimeout(() => { s.remove(); }, 1900);
+    }
+  }
+
+  // small airy "blow" sound using Web Audio API (synthesized)
+  function playBlowSound(){
+    try{
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const o = ctx.createOscillator();
+      const g = ctx.createGain();
+      const b = ctx.createBiquadFilter();
+
+      o.type = 'sine';
+      o.frequency.value = 350;
+      b.type = 'lowpass';
+      b.frequency.value = 1200;
+
+      g.gain.value = 0.0001;
+      o.connect(b);
+      b.connect(g);
+      g.connect(ctx.destination);
+      o.start();
+
+      // attack
+      g.gain.exponentialRampToValueAtTime(0.18, ctx.currentTime + 0.02);
+      // decay
+      g.gain.exponentialRampToValueAtTime(0.0005, ctx.currentTime + 0.6);
+
+      o.frequency.exponentialRampToValueAtTime(1200, ctx.currentTime + 0.45);
+
+      setTimeout(()=> {
+        o.stop();
+        ctx.close();
+      }, 700);
+    }catch(e){
+      // WebAudio may be blocked on some browsers - ignore safely
+      console.warn('audio not available', e);
+    }
+  }
+
+  blowBtn.addEventListener('click', () => {
+    if(blown) return;
+    blown = true;
+    blowBtn.setAttribute('disabled','');
+    blowBtn.setAttribute('aria-pressed','true');
+
+    // position of flame relative to sparkles container
+    const flameRect = flame.getBoundingClientRect();
+    const sparkRect = sparkles.getBoundingClientRect();
+    const x = flameRect.left - sparkRect.left + flameRect.width/2;
+    const y = flameRect.top - sparkRect.top + 6;
+
+    // gentle scale/pop of flame before disappearing
+    flame.animate([
+      { transform: 'translateX(-50%) scale(1)', opacity:1 },
+      { transform: 'translateX(-50%) scale(0.85)', opacity:0.9 },
+      { transform: 'translateX(-50%) scale(0.6)', opacity:0 }
+    ], { duration: 380, easing:'ease-out', fill:'forwards' });
+
+    // remove flame element after animation
+    setTimeout(()=> {
+      if(flame && flame.parentNode) flame.remove();
+    }, 400);
+
+    // play blow sound
+    playBlowSound();
+
+    // spawn sparkles
+    setTimeout(()=> {
+      spawnSparkles(x,y);
+    }, 120);
+
+    // add a small confetti-like gentle burst of larger petals
+    setTimeout(()=> spawnSparkles(x,y), 420);
+
+    // optional little celebratory text change
+    const hint = document.querySelector('.hint');
+    if(hint) hint.textContent = "Make a wish! ✨ Your candle is out!";
+  });
+
+  // Accessibility: allow keyboard enter on button
+  blowBtn.addEventListener('keyup', (e) => {
+    if(e.key === 'Enter' || e.key === ' ') blowBtn.click();
+  });
+
+})();
+</script>
+</body>
+</html>
